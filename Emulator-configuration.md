@@ -10,8 +10,8 @@ Otherwise, any configuration possibility uses non-GUI solutions. Xep128 does the
 
 * It has a built-in config, Xep128 can run even without any pre-existing configuration file or such, if default ROM (ROM-set, combined.rom) can be loaded at least
 * Then, Xep128 tries to load the default configuration file named @config (more about the '@' later). It can override the built-in configuration of course.
-** Optionally, Xep128 ignores loading even the default configuration file if "-config none" command line switch is used (-config must be the first parameter)
-** Optionally, Xep128 can be directed to use other configuration file instead of the default one with "-config path" option (-config must be the first parameter)
+ * Optionally, Xep128 ignores loading even the default configuration file if "-config none" command line switch is used (-config must be the first parameter)
+ * Optionally, Xep128 can be directed to use other configuration file instead of the default one with "-config path" option (-config must be the first parameter)
 * Then, command line is parsed, given options overrides both of built-in and configuration file statements.
 
 ## Option syntax
@@ -37,6 +37,19 @@ Configuration file uses the same options (with some expections, like "-config" d
 
 Empty lines are ignored, hashmark (#) starts a comment, which is ignored by the parser.
 
+## :XEP EXOS interface
+
+Xep128 has its built-in ROM to accept various emulation related commands. If you are in IS-BASIC, you can type things like `:XEP HELP`. In EXDOS window, the ":" is not needed, thus it would be `XEP HELP`.
+
+See later the summary at "Summary of options" which also mentions the :XEP commands. However there are some special commands important to note here:
+
+* `:XEP HELP` displays some version information about the emulator, and also the list of available commands
+* `:XEP EMU` displays run-time information about the emulator, including the preferences directory
+* `:XEP EXIT` instructs the emulator to ... guess ... exit :)
+* `:XEP CPU` allows to query and set CPU type and clock in run-time
+
+Note, that 80 column display is preferable, as printings are hard to be read on 40 column (default) screen. Use `TEXT 80` BASIC command to switch into 80 column mode.
+
 ## File handling
 
 Xep128 has special interpretation of file names used with options:
@@ -44,14 +57,20 @@ Xep128 has special interpretation of file names used with options:
 * If file name seems to be an absolute path (that is: it begins with '/' in Linux, or '\' in Windows, or having the syntax of 'X:\' in Windows) Xep128 will use as-is, with the given path
 * If file name starts with '@' the file is tried to be used from the **preferences directory**, so "@config" means file name "config" inside the preferences directory (no need for '\' to separate)
 * Otherwise, Xep128 tries various differnt paths to "guess" where the file is:
-** It tries from the current directory (maybe it's hard to predict if you launch Xep128 from GUI, and not from a console window)
-** It tries from the same directory, where the executable is
-** It tries the "data directory" (Linux-only)
-** It also tries the preferences directory
+ * It tries from the current directory (maybe it's hard to predict if you launch Xep128 from GUI, and not from a console window)
+ * It tries from the same directory, where the executable is
+ * It tries the "data directory" (Linux-only)
+ * It also tries the preferences directory
 
 Note, that letting Xep128 to guess can be dangerous, if there are files with the same names in directories Xep128 searches. In this case, you can't be sure which one is used.
 
 Thus, the advice: always use absolute file names, or the "@..." syntax for preference directory (even sub-directories can be used easily eg "@subdir/file" on Linux, or "@subdir\file" on Windows, it means a file in a sub-directory of the preferences directory, named "file").
+
+**Preferences directory** is a platform dependent directory, its value can be known:
+
+* In the emulator, type `:XEP EMU`, 'pref path' will be the setting you are interested in
+* Xep128 also tells it at the first run, when it displays a dialog box about creation of sample configuration file
+* In console window, use the `-h` switch to get help, and look for the lines near the beginning starting with "PATH: ", you need the "SDL pref path" value.
 
 ## Configuration file template
 
