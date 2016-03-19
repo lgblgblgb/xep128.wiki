@@ -4,7 +4,7 @@ Xep128 is not a GUI oriented emulator. Its only GUI element is the window of the
 
 * OSD (On-Screen Display) is used to give feedback on important information
 * Message boxes are used to note important or fatal conditions
-* Also, some hot-keys can be used
+* Also, some [[hot-keys|keyboard mapping]] can be used
 
 Otherwise, any configuration possibility uses non-GUI solutions. Xep128 does the following steps to configure itself:
 
@@ -30,16 +30,16 @@ Note, that even options seems to be "logical" having no parameter, command line 
 
 ## Configuration file syntax
 
-Configuration file uses the same options (with some expections, like "-config" does not have "config" variant in configuration file) as the command line, only the syntax is different:
+Configuration file uses the same options (with some exceptions, like "-config" does not have "config" variant in configuration file) as the command line, only the syntax is different:
 
     optionName1 = optionValue1
     optionName2 = optionValue2
 
-Empty lines are ignored, hashmark (#) starts a comment, which is ignored by the parser.
+Empty lines are ignored, hash mark (#) starts a comment, which is ignored by the parser.
 
 ## :XEP EXOS interface
 
-Xep128 has its built-in ROM to accept various emulation related commands. If you are in IS-BASIC, you can type things like `:XEP HELP`. In EXDOS window, the ":" is not needed, thus it would be `XEP HELP`.
+Xep128 has its [[built-in ROM|XEP ROM]] to accept various emulation related commands. If you are in IS-BASIC, you can type things like `:XEP HELP`. In EXDOS window, the ":" is not needed, thus it would be `XEP HELP`.
 
 See later the summary at "Summary of options" which also mentions the :XEP commands. However there are some special commands important to note here:
 
@@ -82,19 +82,19 @@ Sometimes, it's a good idea to delete this sample file, so Xep128 can re-create 
 
 Commmand Line | Configuration file | :XEP command|Meaning, comments
 --------------|--------------------|-------------|-----------------
--audio 1      | audio = 1          | :XEP AUDIO 1|Enables sound emulation (0 disables it).
+-audio 1      | audio = 1          | :XEP AUDIO 1|Enables [[sound emulation]] (0 disables it).
 -config PATH  | | | Use the given configuration file, "none" disables even the default "@config". Must be the first option if used!
--debug PATH   | debug = PATH       | | Enables writing "debug" file, slows emulator down a lot ("none" disables it).
+-debug PATH   | debug = PATH       | | Enables writing [["debug" file|debug file]], slows emulator down a lot ("none" disables it).
 -fullscreen 1 | fullscreen = 1     | | Starts Xep128 in full screen mode (0 disables it). You can toogle fullscreen/windowed mode by F11 (if key is not redefined)
--mousemode 1  | mousemode = 1      | :XEP MOUSE 1| Sets mouse emulation mode, 1-6 (1-3 = J-column 2,4,8 bytes protocol, 4-6 = same for K-column)
--primo PATH   | primo = PATH       |:XEP PRIMO PATH|Starts primo emulation if PATH is not "none". Not so much usable currently, PATH will be the (Primo) program to be loaded, it does only "boot" now ...
--printfile PATH|printfile = PATH   | |Sets the file name/path for printer emulation, bytes sent will be written here.
--ram 512      | ram = 512          |:XEP RAM !512| Sets amount of RAM (minimum: 64K, always decimal), continuously from downwards.
--ram @E0,E2-E3| ram = @E0,E2-E3    |:XEP RAM !@E0,E2-E3|Sets RAM segments "by hand" (always hex), even ranges (E0 and E2-E3 here)
-_check output_|                    |:XEP RAM     | Displays the memory layout
+-mousemode 1  | mousemode = 1      | :XEP MOUSE 1| Sets [[mouse emulation]] mode, 1-6 (1-3 = J-column 2,4,8 bytes protocol, 4-6 = same for K-column)
+-primo PATH   | primo = PATH       |:XEP PRIMO PATH|Starts [[primo emulation]] if PATH is not "none". Not so much usable currently, PATH will be the (Primo) program to be loaded, it does only "boot" now ...
+-printfile PATH|printfile = PATH   | |Sets the file name/path for [[printer emulation]], bytes sent will be written here.
+-ram 512      | ram = 512          |:XEP RAM !512| Sets amount of [[RAM]] (minimum: 64K, always decimal), continuously from downwards.
+-ram @E0,E2-E3| ram = @E0,E2-E3    |:XEP RAM !@E0,E2-E3|Sets [[RAM]] segments "by hand" (always hex), even ranges (E0 and E2-E3 here)
+_check output_|                    |:XEP RAM     | Displays the [[memory layout|RAM]]
 -rom@0C PATH  | rom@0C = PATH      | |ROM image from "PATH" to segment (hex) 0C. :XEP cannot be used for this
--sdimg PATH   | sdimg = PATH | | Sets SD card cartridge SD card image (VHD) path to be used
--epkey@XY NAME| epkey@XY = NAME | | Configure one key for EP / emulator. More about this later.
+-sdimg PATH   | sdimg = PATH | | Sets [[SD card]] cartridge SD card image (VHD) path to be used
+-epkey@XY NAME| epkey@XY = NAME | | Configure one key for EP / emulator. [[See here|keyboard mapping]].
 
 ### Notes
 
@@ -102,8 +102,7 @@ _check output_|                    |:XEP RAM     | Displays the memory layout
 * -rom@XX options can be specified more times with different XX values for different segments, of course
 * ROM images can be any size (which fits, course) even concatenated sets of ROMs, but must be at least 16K and size should be multiple of 16K (segment size) 
 * -ram option can be specified only **once** thus you must include all segments within one option
-* -ram option has the ability to assign SRAM segment with '=' prefix, ie @E0,=E2,E8-EF where E2 is SRAM segment
-* SRAM segments are loaded/saved by the emulator automatically, in the preferences directory with names sram-XX.seg for segment XX. Otherwise SRAM behaves like RAM.
+* -ram option has the ability to assign [[SRAM|RAM]] segment with '=' prefix, ie @E0,=E2,E8-EF where E2 is SRAM segment
+* [[SRAM|RAM]] segments are loaded/saved by the emulator automatically, in the preferences directory with names sram-XX.seg for segment XX. Otherwise SRAM behaves like RAM.
 * :XEP RAM statements are given with '!' this is a safety task, because _runtime configuration causes rebooting of EP_
 * VRAM is always 64K and always defined even without mentioning in the @ syntax of "ram" option
-
