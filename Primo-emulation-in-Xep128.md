@@ -1,0 +1,3 @@
+# Primo emulation
+
+Primo (a Hungarian computer based on U880 which is basically a Z80) emulation in Xep128 is a middle way between software and hardware emulation. Enterprise related emulation in Primo mode is still works, Dave, Nick, and everything. What is different though, that interpretation of I/O ports are modified to be Primo-ish. Still, the video output of Primo is done by Nick, even an LPT is created to "emulate" the screen of the Primo computer.
