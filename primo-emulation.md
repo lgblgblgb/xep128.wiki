@@ -21,5 +21,5 @@ In Primo mode the following modifications are done (only, otherwise full Enterpr
 
 * Nick's VINT output is "cloned" as NMI, bypassing Dave totally, if Primo did not disable NMI
 * Reading and writing I/O ports 0x00 - 0x3F are modified compared to standard Enterprise mode
-** Reading I/O ports 0x00 - 0x3F causes vsync (mask 32) state to be shown (for all ports in that range), bit 0 shows the keyboard status for the given Primo key (based on the port number), this is translated from EP keyboard matrix with a fixed table
-** Writing I/O ports 0x00 - 0x3F causes NMI enabling/disabling (bit 7), bit 3 selects video page (Xep128 modifies the LD1 pointer in the LPT), and bit 6 is simply forwarded to Dave as D/A audio data (0=>0, 1=>63).
+ * Reading I/O ports 0x00 - 0x3F causes vsync (mask 32) state to be shown (for all ports in that range), bit 0 shows the keyboard status for the given Primo key (based on the port number), this is translated from EP keyboard matrix with a fixed table
+ * Writing I/O ports 0x00 - 0x3F causes NMI enabling/disabling (bit 7), bit 3 selects video page (Xep128 modifies the LD1 pointer in the LPT), and bit 6 is simply forwarded to Dave as D/A audio data (0=>0, 1=>63).
