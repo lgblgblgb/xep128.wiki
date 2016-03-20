@@ -1,5 +1,11 @@
 # Mouse emulation in Xep128
 
+Mouse support on Enterprise has a long and complicated history. There were multiple tries, but honestly, I feel, nothing was too popular, and mouse wasn't used by EP software too much either with some notable exceptions. However, nowadays SymbOS raised the interests for mouse, also more software projects started or even found (lost in the past, like EGI) to support mouse. Since the confusing world of EP+mouse and lack of the original solutions available currently, a modern solution is created which can even handle PS/2 mouses and still provide the compatibility for old software. This is called **EnterMice**.
+
+You can read about more on the mouse+EP history and lots of things on EnterMice itself here: http://wiki.enterpriseforever.com/index.php/EnterMice
+
+Xep128 tries to emulate an EnterMice, which itself tries to provide compatibility for old mouse solutions as well (like BoxSoft, again, read the page mentioned above to get more information).
+
 ## Setting mouse emulation mode
 
 Emulated mouse mode can be set with three different ways (in these examples mode "1" is requested):
