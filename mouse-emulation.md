@@ -25,7 +25,7 @@ About the details on mouse modes, see the next chapter.
  * nibble counter never warps around, readings stops after last nibble giving zero nibble forever (until watchdog expires)
  * watchdog with 3000usec (triggered/stopped by RTS change)
  * uses J-columns
- * wheel is supported, but for whole byte a signed value
+ * wheel is supported, but for whole byte as a signed value, no horizontal / Z separation for two nibbles
  * extended mouse buttons are supported
 * mode 3 (**this is not the standard EnterMice, use mode 6 for that on K-columns!**)
  * 16 nibble (8 byte) protocol, "EnterMice"
