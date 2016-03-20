@@ -1,19 +1,35 @@
+# Mouse emulation in Xep128
+
+## Setting mouse emulation mode
+
+Emulated mouse mode can be set with three different ways (in these examples mode "1" is requested):
+
+* Using command line switch: `-mousemode 1`
+* In configuration file, with a line like this: `mousemode = 1`
+* In :XEP EXOS command, run-time: `:XEP MOUSE 1`
+
+You can always query the current mouse mode with :XEP command: `:XEP MOUSE`
+
+About the details on mouse modes, see the next chapter.
+
+## Emulated mouse modes
+
 * mode 1
  * about the original BoxSoft mouse
  * 4 nibble (2 byte) protocol
- * nibble counter warp-around
+ * nibble counter automatically warps around (no zero nibble answer!)
  * no watchdog (?) but Xep128 implements one (as an emergency) with 9000usec of time-out
  * uses J-columns
 * mode 2
  * 8 nibble (4 byte) protocol, "extended MSX"
- * nibble counter never warps around
+ * nibble counter never warps around, readings stops after last nibble giving zero nibble forever (until watchdog expires)
  * watchdog with 3000usec (triggered/stopped by RTS change)
  * uses J-columns
  * wheel is supported, but for whole byte a signed value
  * extended mouse buttons are supported
 * mode 3 (**this is not the standard EnterMice, use mode 6 for that on K-columns!**)
  * 16 nibble (8 byte) protocol, "EnterMice"
- * nibble counter never warps around
+ * nibble counter never warps around, readings stops after last nibble giving zero nibble forever (until watchdog expires)
  * watchdog with 1500usec (triggered/stopped by RTS change)
  * uses J-columns (note: mode 6 is about the same but with K-columns, which should be the normal case!)
  * wheel + extended buttons like with mode 2
