@@ -14,6 +14,8 @@ About the details on mouse modes, see the next chapter.
 
 ## Emulated mouse modes
 
+Note: These mouse mode numbers are just Xep128 identifiers. They haven't got any meaning otherwise. Also, some of these modes are quite useless and may be not even supported by any software on the Enterprise.
+
 * mode 1
  * about the original BoxSoft mouse
  * 4 nibble (2 byte) protocol
