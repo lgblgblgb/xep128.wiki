@@ -16,3 +16,23 @@ Default hot keys in Xep128 are to following:
 ## Emulated Enterprise keyboard
 
 Keyboard emulation of the Enterprise is done in a position (rather than symbolic) way. That means, SHIFT is forwarded as a key event, thus, it's only possible to emulate keyboard layout, where the shifted/unshifted key press status is the **same** on your PC keyboard and would be on the real Enterprise as well. The default keyboard layout tries to imitate the layout of the EP, eg next to letter 'L' there is ':'. Also, please note, that your non-US keyboard layout may create an odd situation. Xep128 uses SDL scan codes, which may or may not means the real keys even not on the PC keyboard, if you use a national keyboard layout :(
+
+The default keyboard layout can be seen by viewing the configuration file sample written by Xep128, for more information: [[see here|Emulator configuration#configuration file template]].
+
+## Using your own layout
+
+It's possible to re-define keys, though it's not so much comfortable in current versions of Xep128. First of all, please note that I've written before: the meaning of "symbolic mapping" of keys. The basic method to do the re-definition is using a [[configuration file|Emulator configuration]]. You'll see options like this:
+
+    epkey@56 = Backspace    # ERASE    
+    epkey@27 = Tab     # TAB
+    epkey@37 = Escape  # ESC
+    epkey@a0 = Keypad 5     # ExtJoy FIRE
+    epkey@ff = F11  # EMU fullscreen
+
+Just some random lines I've shown here. You can see three different kind of information here per line:
+
+* the hex number after '@' identifies the EP keyboard matrix position **or** some special EMU function ("hot-key") if it is not a real EP keyboard matrix position
+* the value after '=' is the "SDL keyscan name" for the given key (ie your PC key)
+* the comment itself (after '#') is not used by the configuration parser of course, it just shows the meaning of the EP keyboard matrix position meaning.
+
+What you can do, is basically only modify the values after '=' and leave the other things as-is.
