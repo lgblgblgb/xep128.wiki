@@ -36,3 +36,7 @@ Just some random lines I've shown here. You can see three different kind of info
 * the comment itself (after '#') is not used by the configuration parser of course, it just shows the meaning of the EP keyboard matrix position meaning.
 
 What you can do, is basically only modify the values after '=' and leave the other things as-is.
+
+## Key names
+
+Now, you can ask: how can you know the exact names of keys? If you do even a mistake in the configuration file, configuration parser will yell and refusing to start emulation. The somewhat odd trick now, to use :XEP command, an undocumented feature (it is not shown in `:XEP HELP` either): `:XEP SHOWKEYS`. This turn OSD for keyboard events on/off. So when activated you can see the name of a given key pressed, and you can use that information in the configuration file (note the quotation marks are not needed, just the text between them).
