@@ -5,6 +5,12 @@ Xep128 implements an EXOS ROM, which is "installed" within the memory map withou
 * From IS-BASIC, you need to put ':' before 'XEP', so for example `:XEP EMU` to get the 'EMU' command of XEP
 * From EXDOS window, as with other things too, ':' is not needed at the beginning (but still, I prefer using :XEP commands rather than XEP commands, do not let to be confused because of this)
 
+What does XEP ROM do?
+
+* It's the "hook" point of :XEP commands to be "patched" for the emulator, and giving the feedback (output of command)
+* It hooks on EXOS ROM calls currently it does:
+ * Sets the EXOS date/time on boot
+
 Most important :XEP commands are:
 
 * `:XEP HELP` (or even `:HELP XEP` works in this only case): Xep128 compile-time information and **list of :XEP commands** available
