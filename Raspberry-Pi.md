@@ -1,0 +1,11 @@
+# Xep128 on Raspberry Pi
+
+Xep128 is able to run on Raspberry Pi, though it's not a straightforward way to do so. Currently, no Makefile is created for cross-compiling, so you must compile Xep128 on the Raspberry Pi itself, which is quite slow. You must also compile SDL 2.0.4 as well. Other than these, Xep128 is able to run without any modification on the build process compared to the Linux way (hey, after all, Raspberry Pi also runs Linux ...). Of course the preparation work (Raspberry Pi, SDL related) is another story.
+
+* Have an up-to-date system: `sudo apt-get update` then `sudo apt-get dist-upgrade`
+* Update firmware: `sudo rpi-update`
+* It's recommended to have a reboot at this point, as maybe new kernel or other important system component is upgraded.
+* Raspberry specific packages: `sudo apt-get install libraspberrypi0 libraspberrypi-bin libraspberrypi-dev`
+* Components you need for SDL: `sudo apt-get install build-essential libfreeimage-dev libopenal-dev libpango1.0-dev libsndfile-dev libudev-dev libasound2-dev libjpeg8-dev libtiff5-dev libwebp-dev automake`
+* Download SDL source: `wget https://www.libsdl.org/release/SDL2-2.0.4.tar.gz`
+* Unpack: `tar zxvf SDL2-2.0.4.tar.gz`
