@@ -20,3 +20,9 @@ Steps:
  * `--host=armv7l-raspberry-linux-gnueabihf` is for Raspberry Pi 2, **leave that out** on Raspberry 1
 * Start the build process: `make`
 * Install (the hopefully successfully) compiled stuff: `sudo make install`
+
+## Xep128 emulation performance
+
+It seems, Raspberry's default gcc makes a good job. I've tried some other (newer) gcc versions. also clang of LLVM. Still the default `gcc (Debian 4.6.3-14+rpi1) 4.6.3` seems to be the best. Without extra options, it causes about 80% CPU load on Raspberry Pi 1 model B+ (I always check the CPU usage during the Enterprise logo). It seems two gcc options can help to lower to around 70% though: `-falign-functions=16 -falign-loops=16`. Since currently they are default Makefile options, not so much modification is needed.
+
+Sound emulation sucks otherwise, but no wonder, there is no emulation delay code and sound buffer usage synchronization. Also, because it starts another thread, it must be slower.
