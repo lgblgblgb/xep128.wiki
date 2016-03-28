@@ -42,4 +42,5 @@ Still, many works left for Raspberry related projects:
 * debian (.deb) package for Raspbian OS, ready-to-be-used
 * the sound problem is a more generic Xep128 issue, it should be solved some time ...
 * always-fullscreen and always mouse grab mode, since it does not make sense to do otherwise on this platform
-* Replace dialog box functions as they are not work on Raspberry/SDL so it makes impossible to use F9 for exit, for example (`:XEP EXIT` works though)
+* replace dialog box functions as they are not work on Raspberry/SDL so it makes impossible to use F9 for exit, for example (`:XEP EXIT` works though)
+* check the possibility of running other than console, X - or better Wayland - support ...
