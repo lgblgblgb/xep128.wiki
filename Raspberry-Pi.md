@@ -28,6 +28,7 @@ Steps:
 * `cd xep128`
 * Compile Xep128: `make`
 * Download and construct ROM image: `make combined.rom`
+* Download SD card image: `make sdcard.img`
 * You're ready! You should/can however install it so you don't need the source directory: `sudo make install`
 
 ## Xep128 emulation performance
@@ -51,3 +52,7 @@ Still, many works left for Raspberry related projects:
 * always-fullscreen and always mouse grab mode, since it does not make sense to do otherwise on this platform
 * replace dialog box functions as they are not work on Raspberry/SDL so it makes impossible to use F9 for exit, for example (`:XEP EXIT` works though)
 * check the possibility of running other than console, X - or better Wayland - support ...
+
+## Conclusion
+
+Raspberry model 1 is quite outdated from the the point view of performance. Modern smart phones has much more power and cores on at least the CPU level. That means, Android port wouldn't make too much problem for performance! At least I could run Xep128 on Raspberry Pi 1, with about 70% CPU usage, and that's a 600MHz ARM6 single core CPU. Not too bad ...
