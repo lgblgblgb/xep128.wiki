@@ -15,3 +15,8 @@ Steps:
 * Components you need for SDL: `sudo apt-get install build-essential libfreeimage-dev libopenal-dev libpango1.0-dev libsndfile-dev libudev-dev libasound2-dev libjpeg8-dev libtiff5-dev libwebp-dev automake`
 * Download SDL source: `wget https://www.libsdl.org/release/SDL2-2.0.4.tar.gz`
 * Unpack: `tar zxvf SDL2-2.0.4.tar.gz`
+* Create a build directory, change there: `cd SDL2-2.0.4 && mkdir build && cd build`
+* Configure SDL before compiling: `../configure --host=armv7l-raspberry-linux-gnueabihf --disable-pulseaudio --disable-esd --disable-video-mir --disable-video-wayland --disable-video-x11 --disable-video-opengl`
+ * `--host=armv7l-raspberry-linux-gnueabihf` is for Raspberry Pi 2, **leave that out** on Raspberry 1
+* Start the build process: `make`
+* Install (the hopefully successfully) compiled stuff: `sudo make install`
