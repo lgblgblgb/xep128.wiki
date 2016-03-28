@@ -21,7 +21,14 @@ Steps:
 * Configure SDL before compiling: `../configure --host=armv7l-raspberry-linux-gnueabihf --disable-pulseaudio --disable-esd --disable-video-mir --disable-video-wayland --disable-video-x11 --disable-video-opengl`
  * `--host=armv7l-raspberry-linux-gnueabihf` is for Raspberry Pi 2, **leave that out** on Raspberry 1
 * Start the build process: `make`
-* Install (the hopefully successfully) compiled stuff: `sudo make install`
+* Install (the hopefully successfully) compiled SDL: `sudo make install`
+ * Note: you may have need to have `/usr/local/bin` in your `PATH` for Xep128 compilation then ...
+* Install git: `sudo apt-get install git`
+* Download Xep128 source from gitub.com repository: `git clone https://github.com/lgblgblgb/xep128.git`
+* `cd xep128`
+* Compile Xep128: `make`
+* Download and construct ROM image: `make combined.rom`
+* You're ready! You should/can however install it so you don't need the source directory: `sudo make install`
 
 ## Xep128 emulation performance
 
