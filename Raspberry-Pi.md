@@ -2,6 +2,8 @@
 
 Xep128 is able to run on Raspberry Pi, though it's not a straightforward way to do so. Currently, no Makefile is created for cross-compiling, so you must compile Xep128 on the Raspberry Pi itself, which is quite slow. You must also compile SDL 2.0.4 as well. Other than these, Xep128 is able to run without any modification on the build process compared to the Linux way (hey, after all, Raspberry Pi also runs Linux ...). Of course the preparation work (Raspberry Pi, SDL related) is another story.
 
+**Note**: SDL on raspberry uses full screen mode and does not require the "GUI" (X). Please start if from text mode! Also it's great, since not having X installed still allows to use SDL programs, wow :) Having X installed and starting Xep128 from there may even cause problems and/or slow downs! GUI sucks :)
+
 ## Build Xep128 on Raspberry Pi
 
 I used a good old model 1 B+. Personally I found SD card too slow and I also worried the intensive usage during my various test to "wear out" of the card. So I set up NFS mount from my PC and I used a chroot environment for my tests, but it doesn't matter too much.
