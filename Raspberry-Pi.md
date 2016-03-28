@@ -26,3 +26,18 @@ Steps:
 It seems, Raspberry's default gcc makes a good job. I've tried some other (newer) gcc versions. also clang of LLVM. Still the default `gcc (Debian 4.6.3-14+rpi1) 4.6.3` seems to be the best. Without extra options, it causes about 80% CPU load on Raspberry Pi 1 model B+ (I always check the CPU usage during the Enterprise logo). It seems two gcc options can help to lower to around 70% though: `-falign-functions=16 -falign-loops=16`. Since currently they are default Makefile options, not so much modification is needed.
 
 Sound emulation sucks otherwise, but no wonder, there is no emulation delay code and sound buffer usage synchronization. Also, because it starts another thread, it must be slower.
+
+## More modern Raspberry PIs
+
+Surely it helps to use more modern models. Later models has faster CPU, and more cores. It seems even the very cheap "Zero" model is faster than the original model 1. And kinda cheap! More cores on more advanced models can help on the sound problem as well.
+
+## Future works for Raspberry for Xep128
+
+Still, many works left for Raspberry related projects:
+
+* Makefile for cross compiling
+* test on later models
+* debian (.deb) package for Raspbian OS, ready-to-be-used
+* the sound problem is a more generic Xep128 issue, it should be solved some time ...
+* always-fullscreen and always mouse grab mode, since it does not make sense to do otherwise on this platform
+* Replace dialog box functions as they are not work on Raspberry/SDL so it makes impossible to use F9 for exit, for example (`:XEP EXIT` works though)
