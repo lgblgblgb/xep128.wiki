@@ -26,7 +26,7 @@ The most important commands are:
 * `EXIT` exit Xep128
 * `EXOS` information about EXOS (queried with EXOS 20 call)
 * `HELP` (short alias: `?`) compilation level information on Xep128, also list of all commands, with an argument: help on a given command
-* `MEMDUMP` (short alias: `M') memory dump feature, see the next chapter on "classic monitor features"
+* `MEMDUMP` (short alias: `M`) memory dump feature, see the next chapter on "classic monitor features"
 * `MOUSE` query/set emulated mouse type
 * `PRIMO` enters into semi-hardware Primo emulation mode, still buggy, especially if tried from console window ...
 * `RAM` query system memory map, or configure RAM layout (this will cause emulated EP to reboot)
@@ -37,8 +37,6 @@ The most important commands are:
 * `TESTARGS` internal monitor command line testing feature, can be ignored by the user
 
 ## "Classic" monitor features
-
-Please see later on the available commands.
 
 Currently, Xep128 supports memory dump, disassembly. These commands need to specify address of the operation. Basically monitor continues the disassembly/memory dumping from the previous command entered if no address specification is given. If so, a single hex number is interpreted as the address from view point of the CPU. If two hex numbers are given separated by ':', the second number should be the segment number. In this case, the address is nothing to do with the CPU address. Also, though a segment is only 16K long, you can see things like C000 within a segment. For real, the lower 14 bit counts for the system, but for eg disassembly it **is** important in case of absolute addresses with jumps, or for being clear at the addresses printed at the beginning of lines, etc. Here you can see the difference of the two method:
 
@@ -55,3 +53,5 @@ While command `memdump 3ff0:f8` will do this:
     4000:=F9 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 ................
 
 The '*' before the segment number shows that it's "calculated" segment number from the CPU "page-segment mapping". In that example we had segment F8h on page 0 and segment 00h on page 1. The second example asked for "physical" segment addressing, so it only dumps the given segment and continues linearly, F9h is the next segment after F8h, simple enough. This mode is marked '=' before the segment numbers.
+
+About the same is true for `DISASM` (`D`) command as well.
