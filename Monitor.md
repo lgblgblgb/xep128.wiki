@@ -26,6 +26,7 @@ The most important commands are:
 * `EXIT` exit Xep128
 * `EXOS` information about EXOS (queried with EXOS 20 call)
 * `HELP` (short alias: `?`) compilation level information on Xep128, also list of all commands, with an argument: help on a given command
+* `LPT` dumps LPT, warning: can be very large output, not recommended to do from XEP ...
 * `MEMDUMP` (short alias: `M`) memory dump feature, see the next chapter on "classic monitor features"
 * `MOUSE` query/set emulated mouse type
 * `PRIMO` enters into semi-hardware Primo emulation mode, still buggy, especially if tried from console window ...
