@@ -3,10 +3,38 @@
 Xep128 has a somewhat lame monitor functionality. It's used as a "classic monitor program" (disassembly, memory dump, ...) but also for setting/querying emulation specific features. It can be accessed two different ways:
 
 * From the emulated Enterprise directly with `:XEP` commands (or only `XEP` in case of eg an EXDOS window)
- * Note, most commands has long output lines. It's highly recommended to use 80 column display mode, eg in IS-BASIC command `text 80` does the trick.
+ * Note, most commands has long output lines. It's highly recommended to use 80 column display mode, eg in IS-BASIC, command `text 80` does the trick.
 * From the Xep128 console (press - in case of default keyboard mapping used - numeric key pad minus button in the emulator to access it). In this case the `XEP` or `:XEP` part of the command **cannot** be used.
  * In case of Windows a new console window should appear (do not try to close it by yourself ... use `CLOSE` command if you don't need it)
  * In case of Linux/UNIX the `stdin` will present a prompt (but you still use the "console window" hot-key first, in the emulator!), so you need start Xep128 from eg a terminal window for this.
+
+The most important command is `HELP` where you can see the list of available commands. It shows some version/compilation related information as well. Constructions like HELP[?] means, that the command has a "short name alias" as well, "?" in our case. Again, the usage of `HELP` command for example:
+
+* `HELP` or just `?` (short alias) from console/monitor window (`stdin` on Linux) after you activated the console, or already open
+* `:XEP HELP` or even `EXT "XEP HELP"` from IS-BASIC, `:XEP ?` or `EXT "XEP ?"` with the short alias
+* `XEP HELP` or `XEP ?` (short alias) from an EXOS command line, or EXDOS window
+
+From now, `XEP` and `:XEP` parts will be not written, just the command name. `HELP` command also accepts a command name, ie `HELP CPU`, with some short help on the given command itself.
+
+The most important commands are:
+
+* `AUDIO` tries to switch experimental and known-to-be-buggy audio emulation on
+* `CLOSE` close the console window
+* `CPU` query / set emulated CPU type and clock
+* `DISASM` (short alias: `D`): disassembly, see the next chapter on "classic monitor features"
+* `EMU` run-time information on the emulator
+* `EXIT` exit Xep128
+* `EXOS` information about EXOS (queried with EXOS 20 call)
+* `HELP` (short alias: `?`) compilation level information on Xep128, also list of all commands, with an argument: help on a given command
+* `MEMDUMP` (short alias: `M') memory dump feature, see the next chapter on "classic monitor features"
+* `MOUSE` query/set emulated mouse type
+* `PRIMO` enters into semi-hardware Primo emulation mode, still buggy, especially if tried from console window ...
+* `RAM` query system memory map, or configure RAM layout (this will cause emulated EP to reboot)
+* `REGS` (short alias: `R`) shows state of Z80 registers (and also the Dave B0...B3 ports)
+* `ROMNAME` short ROM name info, used primarily by the EXOS (not XEP!) `HELP` command on "ROM list"
+* `SETDATE` sets EXOS time/date according to the emulator's OS (this command only works via XEP, not from console!)
+* `SHOWKEYS` toogles SDL debug feature on/off: all pressed keys are displayed via OSD
+* `TESTARGS` internal monitor command line testing feature, can be ignored by the user
 
 ## "Classic" monitor features
 
