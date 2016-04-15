@@ -23,6 +23,7 @@ Some examples, and comments:
 * Configuring RAM from command line: `-ram 128` or `-ram @F1,=F2,F3-F5`
 * Configuring in a config file: `ram = 128` or `ram = @F1,=F2,F3-F5`
 * Configuring via :XEP command: `:XEP RAM !128` or `:XEP RAM !@F1,=F2,F3-F5`
+* From console (windos), the same with :XEP just without the :XEP part of course
 * :XEP syntax needs the '!' as well for "safety" reason (not to reconfigure your system without will)
 * Run-time configuration via `:XEP RAM` causes the emulated Enterprise to reboot
-* Current memory configuration can be inspected with `:XEP RAM` without any additional parameters
+* Current memory configuration can be inspected with `:XEP RAM` without any additional parameters, or in the console (window) with just saying `ram`
