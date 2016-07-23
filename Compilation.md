@@ -12,6 +12,16 @@ If *architecture* is *native* you can even leave the whole *ARCH=architecture* p
 
 Warning: this page is only about compilation of Xep128, not the extra tasks, like getting / installing ROM image, maybe the SD card disk image, and things like that.
 
+## Getting the source
+
+Of course to be able to compile Xep128 from source, you need get the source first, that's true for every target architectures. One way, if you have *git* installed is the following command:
+
+    git clone https://github.com/lgblgblgb/xep128.git
+
+If you don't have git, you can visit page https://github.com/lgblgblgb/xep128 and you can click on "Clone or download" button (the green one). You will have a "Download ZIP" link there.
+
+Of course, every *make* commands should be issued with change directory into the directory contains the downloaded or cloned source tree inside a terminal window or so.
+
 ## Building for Linux, and maybe other UNIX systems
 
 This is the architecture named as *native*. It has this name, as this is not a cross compilation process. As a reference, on Ubuntu Linux, you can use the following command to install everything you need:
