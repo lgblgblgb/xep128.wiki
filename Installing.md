@@ -42,9 +42,11 @@ Now, if any of the way you have working and updated Homebrew, you can install SD
 
     brew install sdl2
 
+Xep128 needs at least SDL 2.0.4 which is the newest version of SDL (at the time when I write this). Without the "brew update" it's possible that brew would install an older version of SDL. Actually, you can read the output of the last command to find it's something about SDL "2.0.4" to be sure.
+
 Now, you need that xep128.osx, which is an executable binary (not an installer, or something like that!), capable of running - in theory at least - on 64 bits x86 hardware. What you need, is to put this file into a directory where you would like, also the combined.rom should be put "next to" it (into the same directory I mean). Then, at the command prompt you need to navigate (use the "cd" command to change directory) to that directory, and you can "say" this:
 
     chmod +x xep128.osx
     ./xep128.osx
 
-Of course if you renamed xep128.osx, you should use that file name instead. The second command will actually start Xep128, all the previous steps need to be done only once as the part of the "initial preparation work".
+Of course if you renamed xep128.osx, you should use that file name instead. The second command will actually start Xep128, all the previous steps need to be done only once as the part of the "initial preparation work". Of course if I only new OSX for real, I would be able to tell how to make Xep128 then to be included in the GUI in a way that you don't need command prompt to start it all the time. Unfortunately, I don't know OSX, neither I have it ...
